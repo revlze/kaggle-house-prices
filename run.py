@@ -40,6 +40,8 @@ def main(cfg):
     results = training.fit_single_sklearn_model(refit=refit)
     log.info(f"{cfg.model.name} | {cfg.feature_set} | CV {results['avg_loss']:.5f}")
     log.info(f"folds: {[round(loss, 5) for loss in results['cv_loss']]}")
+    oof_path = training.save_oof(f"artefacts/oof/{cfg.model.name}_{cfg.feature_set}_{cfg.name_exp}.csv")
+    log.info(f"oof saved: {oof_path}")
 
     if cfg.submit:
         name = f"{cfg.model.name}_{cfg.feature_set}_{cfg.name_exp}"
